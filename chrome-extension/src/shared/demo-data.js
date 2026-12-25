@@ -1,0 +1,108 @@
+/**
+ * 初回お試し・動作確認用のリアルな Teams 課題デモデータ生成
+ * 現在時刻を基準に相対的な締切（期限切れ・今日・明日・今週・来週・提出済み）を生成する。
+ */
+
+export function createDemoAssignments(now = new Date()) {
+  const offset = (hours) => new Date(now.getTime() + hours * 60 * 60 * 1000).toISOString();
+
+  return [
+    {
+      externalId: 'demo-assign-001',
+      title: '第8回レポート：B+木インデックスとクエリ最適化の比較実験',
+      course: 'データベースシステム論',
+      dueDate: offset(4.5),
+      teamsStatus: 'assigned',
+      completed: false,
+      instructions:
+        'PostgreSQL で 100 万件のテストデータを作成し、インデックスあり／なしでの EXPLAIN ANALYZE 実行計画と応答時間を比較して PDF（A4 3〜5ページ）で提出してください。',
+      points: 100,
+      webUrl: 'https://teams.microsoft.com/',
+      source: 'teams',
+    },
+    {
+      externalId: 'demo-assign-002',
+      title: '小テスト #6（フーリエ変換・ラプラス変換）',
+      course: '応用数学 II',
+      dueDate: offset(-5),
+      teamsStatus: 'assigned',
+      completed: false,
+      instructions: '講義スライド第6章の演習問題 6.1〜6.5 を解答し、計算過程をスキャンまたは LaTeX PDF にてアップロードしてください。遅延提出は減点対象です。',
+      points: 30,
+      webUrl: 'https://teams.microsoft.com/',
+      source: 'teams',
+    },
+    {
+      externalId: 'demo-assign-003',
+      title: 'グループ発表スライド提出：再生可能エネルギーの地域導入事例',
+      course: '社会情報学ゼミ',
+      dueDate: offset(29),
+      teamsStatus: 'assigned',
+      completed: false,
+      instructions: '15分発表＋5分質疑応答を想定した PowerPoint または PDF スライド。班の代表者だけでなく全員が課題ページから提出ボタンを押してください。',
+      points: 50,
+      webUrl: 'https://teams.microsoft.com/',
+      source: 'teams',
+    },
+    {
+      externalId: 'demo-assign-004',
+      title: 'Weekly Essay #10: Impact of Generative AI on Software Engineering',
+      course: 'Academic English III',
+      dueDate: offset(76),
+      teamsStatus: 'assigned',
+      completed: false,
+      instructions: 'Write a 450–600 word essay citing at least two peer-reviewed articles. Submit as .docx with APA 7th edition references.',
+      points: 20,
+      webUrl: 'https://teams.microsoft.com/',
+      source: 'teams',
+    },
+    {
+      externalId: 'demo-assign-005',
+      title: 'プログラミング演習課題 5：並列ソートアルゴリズムの実装',
+      course: 'アルゴリズムとデータ構造',
+      dueDate: offset(120),
+      teamsStatus: 'assigned',
+      completed: false,
+      instructions: 'マルチスレッド対応のマージソートを実装し、スレッド数 1/2/4/8 でのベンチマーク結果グラフを README.md にまとめて ZIP 提出してください。',
+      points: 100,
+      webUrl: 'https://teams.microsoft.com/',
+      source: 'teams',
+    },
+    {
+      externalId: 'demo-assign-006',
+      title: '期末プロジェクト企画書（1ページサマリー）',
+      course: 'ヒューマンコンピュータインタラクション',
+      dueDate: offset(216),
+      teamsStatus: 'assigned',
+      completed: false,
+      instructions: 'ターゲットユーザー、解決する課題、プロトタイプ構成、評価計画を A4 1枚にまとめて提出してください。',
+      points: 40,
+      webUrl: 'https://teams.microsoft.com/',
+      source: 'teams',
+    },
+    {
+      externalId: 'demo-assign-007',
+      title: '第7回演習：正規化（第1〜ボイス・コッド正規形）',
+      course: 'データベースシステム論',
+      dueDate: offset(-48),
+      teamsStatus: 'submitted',
+      completed: true,
+      instructions: '配布された ER 図のテーブル群を BCNF まで分解し、関数従属性を明記して提出。',
+      points: 50,
+      webUrl: 'https://teams.microsoft.com/',
+      source: 'teams',
+    },
+    {
+      externalId: 'demo-assign-008',
+      title: '中間振り返りアンケート & 輪読担当希望調査',
+      course: '社会情報学ゼミ',
+      dueDate: offset(-72),
+      teamsStatus: 'returned',
+      completed: true,
+      instructions: '後半の輪読論文リストから第1〜第3希望を選択してください。',
+      points: 10,
+      webUrl: 'https://teams.microsoft.com/',
+      source: 'teams',
+    },
+  ];
+}

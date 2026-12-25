@@ -1,0 +1,66 @@
+{
+  "manifest_version": 3,
+  "name": "Teams 課題 ToDo",
+  "version": "1.0.0",
+  "description": "Microsoft Teams (Web版) の課題を自動で取得し、提出期限・教科別に整理して締切通知まで行う専用 ToDo 拡張機能。",
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications",
+    "activeTab"
+  ],
+  "action": {
+    "default_popup": "src/ui/popup.html",
+    "default_title": "Teams 課題 ToDo",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "src/background/service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://teams.microsoft.com/*",
+        "https://*.teams.microsoft.com/*",
+        "https://teams.cloud.microsoft/*",
+        "https://*.teams.cloud.microsoft/*",
+        "https://teams.live.com/*",
+        "https://assignments.onenote.com/*",
+        "https://assignments.microsoft.com/*"
+      ],
+      "js": [
+        "src/content/network-interceptor.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "https://teams.microsoft.com/*",
+        "https://*.teams.microsoft.com/*",
+        "https://teams.cloud.microsoft/*",
+        "https://*.teams.cloud.microsoft/*",
+        "https://teams.live.com/*",
+        "https://assignments.onenote.com/*",
+        "https://assignments.microsoft.com/*"
+      ],
+      "js": [
+        "src/content/teams-bridge.js"
+      ],
+      "run_at": "document_idle",
+      "world": "ISOLATED",
+      "all_frames": true
+    }
+  ]
+}

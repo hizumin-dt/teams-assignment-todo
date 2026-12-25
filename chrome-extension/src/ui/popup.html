@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teams 課題 ToDo</title>
+  <link rel="stylesheet" href="styles/design-system.css">
+</head>
+<body class="popup-body">
+  <header class="popup-header">
+    <div style="display:flex; align-items:center; gap:8px;">
+      <div class="brand-mark" style="width:26px; height:26px; border-radius:7px;" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 11l3 3L22 4"/>
+          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+        </svg>
+      </div>
+      <div>
+        <div style="font-size:14px; font-weight:700; line-height:1.2;">Teams 課題 ToDo</div>
+        <div id="popupSyncLabel" style="font-size:11px; color:var(--text-muted);">未同期</div>
+      </div>
+    </div>
+
+    <div style="display:flex; align-items:center; gap:4px;">
+      <button class="btn btn-secondary btn-sm" id="scanNowBtn" title="開いている Teams ページから課題を再取得">
+        今すぐ同期
+      </button>
+    </div>
+  </header>
+
+  <section class="popup-stats" aria-label="課題件数">
+    <div class="popup-stat">
+      <div class="popup-stat-num danger" id="pStatOverdue">0</div>
+      <div class="popup-stat-label">期限切れ</div>
+    </div>
+    <div class="popup-stat">
+      <div class="popup-stat-num warning" id="pStatSoon">0</div>
+      <div class="popup-stat-label">24時間以内</div>
+    </div>
+    <div class="popup-stat">
+      <div class="popup-stat-num" id="pStatActive">0</div>
+      <div class="popup-stat-label">未完了合計</div>
+    </div>
+  </section>
+
+  <div class="popup-toolbar">
+    <div class="popup-tabs" role="tablist">
+      <button class="popup-tab active" data-tab="active" role="tab">未完了</button>
+      <button class="popup-tab" data-tab="urgent" role="tab">期限間近</button>
+      <button class="popup-tab" data-tab="completed" role="tab">完了</button>
+    </div>
+    <select class="select" id="popupCourseSelect" style="width:140px; padding:4px 8px; font-size:12px;" aria-label="教科フィルタ">
+      <option value="">すべての教科</option>
+    </select>
+  </div>
+
+  <main class="popup-list" id="popupList" aria-live="polite"></main>
+
+  <footer class="popup-footer">
+    <button class="btn btn-ghost btn-sm" id="openTeamsBtn">Teams を開く</button>
+    <button class="btn btn-primary btn-sm" id="openFullAppBtn">
+      フル画面アプリを開く
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+    </button>
+  </footer>
+
+  <div class="app-toast" id="popupToast" role="status"></div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

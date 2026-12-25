@@ -1,0 +1,98 @@
+name: Build iOS IPA (for iLoader / SideStore)
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-ipa:
+    name: Build Unsigned IPA
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        working-directory: ios
+        run: xcodegen generate
+
+      - name: Build TeamsTodo.app (Release, iphoneos, unsigned)
+        working-directory: ios
+        run: |
+          xcodebuild \
+            -project TeamsTodo.xcodeproj \
+            -scheme TeamsTodo \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            AD_HOC_CODE_SIGNING_ALLOWED=YES \
+            -derivedDataPath build \
+            build
+
+      - name: Package TeamsTodo.ipa
+        working-directory: ios
+        run: |
+          APP_PATH="build/Build/Products/Release-iphoneos/TeamsTodo.app"
+          test -d "$APP_PATH"
+          rm -rf Payload ../TeamsTodo.ipa
+          mkdir -p Payload
+          cp -R "$APP_PATH" Payload/
+          zip -qry ../TeamsTodo.ipa Payload
+          ls -lh ../TeamsTodo.ipa
+
+      - name: Upload IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: TeamsTodo-ipa
+          path: TeamsTodo.ipa
+          if-no-files-found: error
+
+      - name: Publish IPA to Latest GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view latest >/dev/null 2>&1; then
+            gh release upload latest TeamsTodo.ipa --clobber
+          else
+            gh release create latest TeamsTodo.ipa \
+              --title "Teams 課題 ToDo (Latest IPA)" \
+              --notes "iLoader / SideStore / AltStore でそのまま署名・インストールできる未署名 IPA です。"
+          fi
+
+  test-chrome-extension:
+    name: Test & Package Chrome Extension
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run unit tests
+        run: node --test chrome-extension/tests/parser.test.mjs
+
+      - name: Zip Chrome extension
+        run: |
+          cd chrome-extension
+          zip -qr ../teams-todo-chrome-extension.zip manifest.json icons src README.md
+
+      - name: Upload Chrome Extension Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: teams-todo-chrome-extension
+          path: teams-todo-chrome-extension.zip
